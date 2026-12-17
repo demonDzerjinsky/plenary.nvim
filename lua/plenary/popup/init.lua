@@ -178,7 +178,7 @@ function popup.create(what, vim_options)
     zindex = 50,
   }
 
-  vim_options.width = if_nil(vim_options.width, 1)
+  vim_options.width = vim.nonnil(vim_options.width, 3)
   if type(what) == "number" then
     vim_options.height = vim.api.nvim_buf_line_count(what)
   else
@@ -346,16 +346,16 @@ function popup.create(what, vim_options)
     local b_top, b_right, b_bot, b_left, b_topleft, b_topright, b_botright, b_botleft
     if vim_options.borderchars == nil then
       b_top, b_right, b_bot, b_left, b_topleft, b_topright, b_botright, b_botleft =
-        "═", "║", "═", "║", "╔", "╗", "╝", "╚"
+          "═", "║", "═", "║", "╔", "╗", "╝", "╚"
     elseif #vim_options.borderchars == 1 then
       local b_char = vim_options.borderchars[1]
       b_top, b_right, b_bot, b_left, b_topleft, b_topright, b_botright, b_botleft =
-        b_char, b_char, b_char, b_char, b_char, b_char, b_char, b_char
+          b_char, b_char, b_char, b_char, b_char, b_char, b_char, b_char
     elseif #vim_options.borderchars == 2 then
       local b_char = vim_options.borderchars[1]
       local c_char = vim_options.borderchars[2]
       b_top, b_right, b_bot, b_left, b_topleft, b_topright, b_botright, b_botleft =
-        b_char, b_char, b_char, b_char, c_char, c_char, c_char, c_char
+          b_char, b_char, b_char, b_char, c_char, c_char, c_char, c_char
     elseif #vim_options.borderchars == 8 then
       b_top, b_right, b_bot, b_left, b_topleft, b_topright, b_botright, b_botleft = unpack(vim_options.borderchars)
     else
