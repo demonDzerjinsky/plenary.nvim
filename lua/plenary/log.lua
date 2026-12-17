@@ -44,8 +44,8 @@ local default_config = {
   modes = {
     { name = "trace", hl = "Comment" },
     { name = "debug", hl = "Comment" },
-    { name = "info", hl = "None" },
-    { name = "warn", hl = "WarningMsg" },
+    { name = "info",  hl = "None" },
+    { name = "warn",  hl = "WarningMsg" },
     { name = "error", hl = "ErrorMsg" },
     { name = "fatal", hl = "ErrorMsg" },
   },
@@ -79,7 +79,7 @@ local unpack = unpack or table.unpack
 log.new = function(config, standalone)
   config = vim.tbl_deep_extend("force", default_config, config)
 
-  local outfile = vim.F.if_nil(
+  local outfile = vim.nonnil(
     config.outfile,
     Path:new(vim.api.nvim_call_function("stdpath", { "log" }), config.plugin .. ".log").filename
   )
@@ -147,7 +147,7 @@ log.new = function(config, standalone)
 
           local ok = pcall(vim.cmd, string.format([[echom "%s"]], formatted_msg))
           if not ok then
-            vim.api.nvim_out_write(msg .. "\n")
+            vim.api.nvim_echo({ { msg .. "\n" } }, false)
           end
         end
 
